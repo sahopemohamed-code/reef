@@ -240,7 +240,7 @@
   .order-btn:disabled{background:var(--muted);opacity:.5}
   .note{font-size:11px;color:var(--muted);text-align:center;margin-top:9px}
 
-  .botnav{position:fixed;bottom:0;inset-inline:0;z-index:65;background:rgba(245,240,232,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .botnav{position:fixed;bottom:0;inset-inline:0;z-index:65;background:rgba(245,240,232,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .botnav.hide{transform:translateY(120%)}
   .botnav button,.botnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:transparent;border:none;color:var(--ink-soft);font-family:'Tajawal';font-weight:700;font-size:11px;cursor:pointer;text-decoration:none;border-radius:12px}
   .botnav .bi{font-size:20px}
@@ -286,7 +286,7 @@
     <div class="sb-txt">
       <span class="sb-tag">وفّر أكثر</span>
       <h3 class="cairo">عروض مطعم ريف</h3>
-      <p>٤ عروض حصرية بأسعار خرافية · توصيل مجاني</p>
+      <p>٤ عروض حصرية بأسعار خرافية · التوصيل ١٠٠٠ دينار</p>
     </div>
     <div class="sb-arrow">‹</div>
   </div>
@@ -302,7 +302,7 @@
   </div>
   <div class="howto">
     <span class="ic">🛵</span>
-    <p><b>اطلب بسهولة:</b> اختر طلبك واضغط «أضف»، وعند الانتهاء يصل طلبك إلى <b>واتساب ريف</b> مباشرة.</p>
+    <p><b>اطلب بسهولة:</b> اختر طلبك واضغط «أضف»، وعند الانتهاء يصل طلبك إلى <b>واتساب ريف</b> مباشرة. <b>التوصيل ١٠٠٠ دينار لجميع المناطق.</b></p>
   </div>
   <div class="search-wrap"><span class="si">🔍</span><input type="text" id="search" placeholder="دوّر على طلبك... (مثلاً: مشاوي، برکر، بيتزا)"></div>
   <div id="menuRoot"></div>
@@ -340,7 +340,8 @@
   <a href="https://wa.me/9647844445410" target="_blank" rel="noopener"><span class="bi">💬</span><span>واتساب</span></a>
   <button type="button" data-call><span class="bi">📞</span><span>اتصال</span></button>
   <a href="https://www.google.com/maps/search/?api=1&query=33.4536924,43.3916355" target="_blank" rel="noopener"><span class="bi">📍</span><span>الموقع</span></a>
-  <button type="button" data-open-offers><span class="bi">🎁</span><span>العروض</span></button>
+  <a href="https://www.instagram.com/reef1rest?igsh=NHlxZ2Y4ODlkMjFn" target="_blank" rel="noopener"><span class="bi">📷</span><span>إنستا</span></a>
+  <a href="https://www.tiktok.com/@reef1rest?_r=1&_t=ZS-97UBpHCBZGD" target="_blank" rel="noopener"><span class="bi">🎵</span><span>تيكتوك</span></a>
 </nav>
 
 <div class="cart-bar" id="cartBar">
@@ -382,7 +383,7 @@
     <div class="sheet-foot">
       <div class="total-row"><span class="lbl">المجموع</span><span class="amt cairo" id="cartTotal">0 د.ع</span></div>
       <button class="order-btn" id="orderBtn">📲 أكمل الطلب عبر واتساب</button>
-      <p class="note">سعر التوصيل يُحتسب حسب المنطقة عند التأكيد</p>
+      <p class="note">🛵 التوصيل ١٠٠٠ دينار لجميع المناطق</p>
     </div>
   </div>
 </div>
@@ -390,7 +391,7 @@
 <script>
 const WA="9647844445410";
 const MENU=[{"id": "mashawi", "ic": "🔥", "name": "المشاوي", "en": "GRILLS", "items": [{"n": "كيلو تكة دجاج", "p": 20000}, {"n": "نص كيلو تكة دجاج", "p": 10000}, {"n": "نفر تكة دجاج", "p": 8000}, {"n": "نص نفر تكة دجاج", "p": 5000}, {"n": "كيلو اجنحة", "p": 15000}, {"n": "نص كيلو اجنحة", "p": 10000}, {"n": "نفر اجنحة", "p": 8000}, {"n": "نص نفر اجنحة", "p": 5000}, {"n": "كيلو مشكل", "p": 23000, "badge": "مميز"}, {"n": "كيلو كباب لحم", "p": 25000}, {"n": "نص كيلو كباب لحم", "p": 13000}, {"n": "كيلو كباب دجاج", "p": 18000}, {"n": "نص كيلو كباب دجاج", "p": 9000}, {"n": "نفر كباب لحم", "p": 9000}, {"n": "نص نفر كباب لحم", "p": 6000}, {"n": "نفر كباب دجاج", "p": 7000}, {"n": "نص نفر كباب دجاج", "p": 4000}, {"n": "دجاجة شوي + برياني + مقبلات + خضار + خبز", "p": 14000, "badge": "عائلي"}, {"n": "نص دجاجة + برياني + مقبلات + خضار + خبز", "p": 8000}]}, {"id": "shawarma", "ic": "🌯", "name": "الشاورما", "en": "SHAWARMA", "items": [{"n": "سندويتش شاورما دجاج", "p": 2000}, {"n": "سندويتش شاورما خبز لبناني", "p": 2500}, {"n": "كيلو شاورما دجاج", "p": 25000}]}, {"id": "saj", "ic": "🫓", "name": "الصاج", "en": "SAJ", "items": [{"n": "صاج دجاج", "p": 3000}, {"n": "صاج دجاج بالجبن", "p": 3500}, {"n": "صاج مكسيكي", "p": 4000}, {"n": "صاج برکر لحم", "p": 4000}, {"n": "صاج برکر دجاج", "p": 3000}, {"n": "صاج تكة لحم", "p": 5000}, {"n": "صاج كباب لحم", "p": 4000}, {"n": "صاج تكة دجاج", "p": 3500}, {"n": "صاج إيطالي", "p": 7000}, {"n": "وجبة صاج (بيبسي + فنكر + صلصة)", "p": 7000, "badge": "وجبة"}]}, {"id": "kentaki", "ic": "🍗", "name": "كنتاكي + ستريبس", "en": "KENTAKI & STRIPS", "items": [{"n": "وجبة كنتاكي (ثومية + فنكر + صلصة)", "p": 20000, "badge": "عائلي"}, {"n": "نص وجبة كنتاكي (ثومية + فنكر + صلصة)", "p": 10000}, {"n": "٣ قطع كنتاكي (ثومية + فنكر + صلصة)", "p": 6000}, {"n": "٣ قطع ستريبس (ثومية + فنكر + صلصة)", "p": 8000}]}, {"id": "rizzo", "ic": "🍚", "name": "ريزو", "en": "RIZZO", "items": [{"n": "ريزو", "p": 4000}]}, {"id": "sandwich", "ic": "🥪", "name": "السندويتش", "en": "SANDWICH", "items": [{"n": "سندويتش طاووق", "p": 5000}, {"n": "سندويتش كرسبي", "p": 5000}, {"n": "سندويتش تكة لحم", "p": 5000}, {"n": "سندويتش كباب لحم", "p": 5000}, {"n": "سندويتش جكن ساب", "p": 6000}]}, {"id": "burger", "ic": "🍔", "name": "البرکر", "en": "BURGER", "items": [{"n": "برکر لحم", "p": 4000}, {"n": "برکر دجاج", "p": 3000}, {"n": "برکر لحم بالجبن", "p": 4500}, {"n": "برکر دجاج بالجبن", "p": 3500}, {"n": "برکر ديل لحم", "p": 6000}, {"n": "برکر ديل دجاج", "p": 5000}, {"n": "لغم برکر", "p": 6000}, {"n": "وجبة برکر (بيبسي + فنكر + صلصة)", "p": 6000, "badge": "وجبة"}]}, {"id": "pizza", "ic": "🍕", "name": "البيتزا", "en": "PIZZA", "sizes": ["صغير", "وسط", "كبير"], "items": [{"n": "بيتزا لحم", "sp": [7000, 10000, 12000]}, {"n": "بيتزا دجاج", "sp": [5000, 8000, 10000]}, {"n": "بيتزا خضار", "sp": [5000, 6000, 8000]}, {"n": "بيتزا بيروني", "sp": [5000, 6000, 8000]}, {"n": "بيتزا الفصول الأربعة", "sp": [5000, 7000, 10000]}]}, {"id": "falafel", "ic": "🧆", "name": "الفلافل", "en": "FALAFEL", "items": [{"n": "سندويتش فلافل", "p": 1000}, {"n": "صاج فلافل", "p": 1500}, {"n": "درزن فلافل + خضار + صلصة", "p": 4000}, {"n": "صحن فلافل + خضار + صلصة", "p": 3000}]}, {"id": "salad", "ic": "🥗", "name": "السلطة", "en": "SALAD", "items": [{"n": "سلطة سيزر", "p": 4000}, {"n": "سلطة روسية", "p": 4000}, {"n": "سلطة الراهب", "p": 5000}, {"n": "فتوش", "p": 5000}, {"n": "تبولة", "p": 5000}]}];
-const OFFERS=[{"name": "العرض الأول", "color": "#d4a017", "items": ["٣ قطع كنتاكي", "ريزو ١", "مقبلات", "صوص وثومية وصمون"], "p": 9000, "note": "+ توصيل مجاني 🛵", "badge": "توصيل مجاني"}, {"name": "العرض الثاني", "color": "#7b5ea7", "items": ["٣ قطع كنتاكي", "طبق ريزو كبير", "برکر دجاج", "صاج دجاج", "سندويش شاورما دجاج", "مقبلات"], "p": 15000}, {"name": "العرض الثالث", "color": "#4a90d9", "items": ["صاج دجاج ×٢", "برکر دجاج ×٢", "طبق ريزو كبير", "مقبلات وصوص"], "p": 13000}, {"name": "العرض الرابع", "color": "#6b8fa3", "items": ["بيتزا دجاج ×١", "٣ قطع كنتاكي", "برکر دجاج", "لفات فلافل ×٣", "مقبلات وصوص"], "p": 15000}];
+const OFFERS=[{"name": "العرض الأول", "color": "#d4a017", "items": ["٣ قطع كنتاكي", "ريزو ١", "مقبلات", "صوص وثومية وصمون"], "p": 9000, "note": "🛵 التوصيل ١٠٠٠ دينار لجميع المناطق", "badge": "الأوفر"}, {"name": "العرض الثاني", "color": "#7b5ea7", "items": ["٣ قطع كنتاكي", "طبق ريزو كبير", "برکر دجاج", "صاج دجاج", "سندويش شاورما دجاج", "مقبلات"], "p": 15000}, {"name": "العرض الثالث", "color": "#4a90d9", "items": ["صاج دجاج ×٢", "برکر دجاج ×٢", "طبق ريزو كبير", "مقبلات وصوص"], "p": 13000}, {"name": "العرض الرابع", "color": "#6b8fa3", "items": ["بيتزا دجاج ×١", "٣ قطع كنتاكي", "برکر دجاج", "لفات فلافل ×٣", "مقبلات وصوص"], "p": 15000}];
 const fmt=n=>n.toLocaleString('en-US');
 const root=document.getElementById('menuRoot');
 const nav=document.getElementById('menuNav');
@@ -481,7 +482,7 @@ document.querySelectorAll('[data-close-pick]').forEach(b=>b.addEventListener('cl
 document.getElementById('orderBtn').addEventListener('click',()=>{
   const {sum}=totals(); let m="السلام عليكم 🌿 أرغب بالطلب من مطعم ريف:%0a%0a";
   Object.values(cart).forEach(i=>{ m+=`▪️ ${i.name} × ${i.qty} = ${fmt(i.price*i.qty)} د.ع%0a`; });
-  m+=`%0a💰 المجموع: ${fmt(sum)} د.ع%0a%0aالاسم: %0aالعنوان: `;
+  m+=`%0a💰 المجموع: ${fmt(sum)} د.ع%0a🛵 التوصيل: ١٠٠٠ د.ع لجميع المناطق%0a💵 الإجمالي: ${fmt(sum+1000)} د.ع%0a%0aالاسم: %0aالعنوان: `;
   window.open(`https://wa.me/${WA}?text=${m}`,'_blank');
 });
 
